@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trinkgut scraper</title>
+  <!-- SEO Best Practices -->
+  <meta name="description" content="Search and scrape drink discounts from Trinkgut.nl with Google-inspired ease. Get all beer, soda, wine, and liquor deals in real-time.">
+  
+  <!-- Modern Typography and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Top Utilities Bar -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="https://www.trinkgut.nl" target="_blank" class="nav-link"><i class="fa-solid fa-store"></i> Trinkgut.nl</a>
+      <a href="#" class="nav-link" id="nav-about-link">About Scraper</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="nav-link" id="last-scraped-btn"><i class="fa-solid fa-history"></i> Load Last Scraped</a>
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <!-- Google-style apps button -->
+      <button class="apps-btn" aria-label="Google Apps Menu">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+      <!-- Avatar icon -->
+      <div class="avatar" title="Scraper User">T</div>
+    </div>
+  </header>
+
+  <!-- MAIN SCENARIO 1: HOME SEARCH PAGE -->
+  <main class="home-container" id="home-view">
+    <div class="search-section">
+      <!-- Google-colored "trinkgut scraper" Logo -->
+      <h1 class="google-logo" id="main-logo">
+        <span class="g-blue">t</span>
+        <span class="g-red">r</span>
+        <span class="g-yellow">i</span>
+        <span class="g-blue">n</span>
+        <span class="g-green">k</span>
+        <span class="g-red">g</span>
+        <span class="g-blue">u</span>
+        <span class="g-green">t</span>
+        <span class="logo-sub">scraper</span>
+      </h1>
+
+      <!-- Google Search Form -->
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input 
+            type="text" 
+            id="store-input" 
+            placeholder="Search store by postal code or city (e.g., 47574, Kleve)..." 
+            aria-label="Search trinkgut store"
+            required
+          >
+          <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear Search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="search-right-icons">
+            <i class="fa-solid fa-location-dot location-icon" title="Choose from suggestions"></i>
+          </div>
+          
+          <!-- Dropdown suggestions for border towns/popular stores -->
+          <div class="suggestions-box" id="suggestions-box">
+            <div class="suggestion-item" data-value="47574">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span class="suggest-city">Goch (47574)</span>
+                <span class="suggest-desc">Popular border store near Nijmegen / Boxmeer</span>
+              </div>
+            </div>
+            <div class="suggestion-item" data-value="Kleve">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span class="suggest-city">Kleve (47533)</span>
+                <span class="suggest-desc">German border store near Nijmegen</span>
+              </div>
+            </div>
+            <div class="suggestion-item" data-value="48529">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span class="suggest-city">Nordhorn (48529)</span>
+                <span class="suggest-desc">Near Enschede / Hengelo border</span>
+              </div>
+            </div>
+            <div class="suggestion-item" data-value="46395">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span class="suggest-city">Bocholt (46395)</span>
+                <span class="suggest-desc">Near Doetinchem / Winterswijk border</span>
+              </div>
+            </div>
+            <div class="suggestion-item" data-value="47608">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span class="suggest-city">Geldern (47608)</span>
+                <span class="suggest-desc">German store near Venlo border</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google-style Action Buttons -->
+        <div class="search-buttons">
+          <button type="submit" class="google-btn" id="scrape-btn">Scrape Discounts</button>
+          <button type="button" class="google-btn" id="lucky-btn">I'm Feeling Lucky</button>
+        </div>
+      </form>
+
+      <!-- Google Language / Scraper Note -->
+      <div class="language-info">
+        <span>Scrape real-time beverage offers from Trinkgut.nl.</span>
+        <span>Store suggestion support: <a href="#" class="suggest-link" data-value="47574">Goch</a>, <a href="#" class="suggest-link" data-value="Kleve">Kleve</a>, <a href="#" class="suggest-link" data-value="48529">Nordhorn</a>.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- MAIN SCENARIO 2: LIVE RUNNING SCRAPER CONSOLE -->
+  <section class="console-view hidden" id="console-view">
+    <div class="console-card">
+      <div class="console-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="console-title">
+          <i class="fa-solid fa-terminal"></i> Playwright Scraper Terminal Output - <span id="console-store-name">Goch (47574)</span>
+        </div>
+        <button class="stop-btn" id="stop-scraper-btn" title="Cancel scraping">
+          <i class="fa-solid fa-circle-stop"></i> Stop Scraper
+        </button>
+      </div>
+      
+      <!-- Live Console Logs Window -->
+      <div class="console-body" id="console-log-body">
+        <div class="log-line system-log">[System] Initializing scraper environment...</div>
+        <!-- Live logs will append here -->
+      </div>
+      
+      <!-- Interactive Status Indicator -->
+      <div class="console-footer">
+        <div class="status-loader">
+          <div class="spinner"></div>
+          <span id="loader-text">Scraping Trinkgut.nl in background... Please wait.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCENARIO 3: GOOGLE SEARCH RESULTS VIEW -->
+  <section class="results-view hidden" id="results-view">
+    
+    <!-- Top Fixed Results Header -->
+    <div class="results-top-header">
+      <div class="logo-and-search">
+        <!-- Logo -->
+        <h2 class="compact-logo" id="logo-back-home" title="Go Back Home">
+          <span class="g-blue">t</span>
+          <span class="g-red">r</span>
+          <span class="g-yellow">i</span>
+          <span class="g-blue">n</span>
+          <span class="g-green">k</span>
+          <span class="g-red">g</span>
+          <span class="g-blue">u</span>
+          <span class="g-green">t</span>
+          <span class="logo-sub">scraper</span>
+        </h2>
+        
+        <!-- Sticky Mini Search Bar for Products or Store modification -->
+        <div class="compact-search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input 
+            type="text" 
+            id="results-search-input" 
+            placeholder="Search items in this store (e.g. Maisel, Cola, Astra)..."
+            aria-label="Search within scraped results"
+          >
+          <button type="button" class="clear-results-search" id="clear-results-search" aria-label="Clear Search">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Google Search-style Category Tabs -->
+      <div class="results-tabs-wrapper">
+        <div class="results-tabs" id="results-category-tabs">
+          <button class="tab-item active" data-category="all">
+            <i class="fa-solid fa-magnifying-glass"></i> All Deals
+          </button>
+          <!-- Dynamic tabs will be added here -->
+        </div>
+
+        <!-- Export & Control Actions -->
+        <div class="header-actions">
+          <button class="action-btn download-btn" id="download-json-btn" title="Download discounts.json">
+            <i class="fa-solid fa-file-code"></i> JSON
+          </button>
+          <button class="action-btn download-btn" id="download-csv-btn" title="Download discounts.csv">
+            <i class="fa-solid fa-file-csv"></i> CSV
+          </button>
+          <button class="action-btn back-btn" id="new-scrape-btn">
+            <i class="fa-solid fa-rotate-left"></i> New Scrape
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Stats & Validity Block -->
+    <div class="results-meta-bar">
+      <div class="stats-text" id="stats-text">About 60 results (24.3 seconds)</div>
+      <div class="validity-badge" id="validity-info">
+        <i class="fa-solid fa-calendar-days"></i> Validity: geldt van 25.05.2026 tot 30.05.2026
+      </div>
+    </div>
+
+    <!-- Main Results Products Grid -->
+    <div class="results-content-container">
+      <!-- Grid Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Dynamic card items render here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div class="no-results hidden" id="no-results-view">
+        <i class="fa-regular fa-face-frown-open"></i>
+        <h3>No matches found in these discounts</h3>
+        <p>Try searching for a different item name or clear your filters.</p>
+        <button class="google-btn" id="clear-filters-btn">Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: About Scraper -->
+  <div class="modal" id="about-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>About Trinkgut Discount Scraper</h2>
+        <button class="modal-close" id="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>This web interface integrates with the high-performance <strong>Playwright</strong> scraper written in Node.js.</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+          <li>Scrapes regional beverage offers directly from <strong>trinkgut.nl</strong>.</li>
+          <li>Visualizes the scraper's terminal output live, with zero delays.</li>
+          <li>Filters discounts dynamically by categories (Beer, Soda, Wine, etc.) in a Google-inspired workspace.</li>
+          <li>Provides one-click downloads for structured spreadsheets (CSV) and developer data (JSON).</li>
+        </ul>
+        <p>Created to simplify bordershop deal-hunting!</p>
+      </div>
+      <div class="modal-footer">
+        <button class="google-btn" id="close-modal-btn-ok">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOOGLE CLASSIC FOOTER -->
+  <footer class="google-footer" id="main-footer">
+    <div class="footer-row location-row">
+      <span>Netherlands / Germany Border Area</span>
+    </div>
+    <div class="footer-row links-row">
+      <div class="footer-links-left">
+        <a href="https://www.trinkgut.nl" target="_blank">Trinkgut Portal</a>
+        <a href="https://github.com" target="_blank">Source Code</a>
+        <a href="#" id="footer-how-link">How it Works</a>
+      </div>
+      <div class="footer-links-right">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#" id="footer-settings-link">Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Frontend Controller Logic -->
+  <script src="index.js"></script>
+</body>
+</html>
